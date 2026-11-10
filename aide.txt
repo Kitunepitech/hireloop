@@ -1,0 +1,6 @@
+Commande pour utilisation
+
+php artisan serve
+pour lancer le serveur en local port 8000
+
+voir Lavarel sanctum
