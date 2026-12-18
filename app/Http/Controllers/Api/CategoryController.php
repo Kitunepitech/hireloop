@@ -102,7 +102,7 @@ class CategoryController extends Controller
         $category->delete();
 
         return response()->json([
-            'status' => 'succes',
+            'status' => 'success',
             'message'=> 'Catégorie supprimée avec succès.'
         ],200);
     }

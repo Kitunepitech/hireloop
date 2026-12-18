@@ -9,6 +9,7 @@ use App\Models\Company;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Application;
 
 class DatabaseSeeder extends Seeder
 {
@@ -77,8 +78,10 @@ class DatabaseSeeder extends Seeder
             ['first_name' => 'Hugo', 'last_name' => 'Chevalier'],
         ];
 
-        foreach ($candidatesData as $index => $candidate) {
-            User::create([
+        $candidates = [];
+
+        foreach ($candidatesData as $candidate) {
+            $candidates[] = User::create([
                 'first_name' => $candidate['first_name'],
                 'last_name'  => $candidate['last_name'],
                 'email'      => strtolower($candidate['first_name'] . '.' . $candidate['last_name']) . '@epitech-candidat.fr',
@@ -88,7 +91,10 @@ class DatabaseSeeder extends Seeder
         }
 
         // 5. 8 Annonces de test (réparties entre les entreprises)
-        Ad::create([
+
+        $ads = [];
+
+        $ads[] = Ad::create([
             'title'       => 'Développeur Fullstack Laravel / JS',
             'city'        => 'Rennes',
             'description' => 'Nous recherchons un développeur passionné pour concevoir nos APIs REST et interfaces JS.',
@@ -99,7 +105,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps plein',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'UI/UX Designer',
             'city'        => 'Paris',
             'description' => 'Conception de maquettes Figma et amélioration de l\'expérience utilisateur sur mobile.',
@@ -110,7 +116,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps plein',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'Développeur Backend PHP / Symfony',
             'city'        => 'Lyon',
             'description' => 'Maintenance et évolution de notre architecture backend à fort trafic.',
@@ -121,7 +127,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps plein',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'Chef de Projet Marketing Digital',
             'city'        => 'Bordeaux',
             'description' => 'Piloter nos campagnes publicitaires et optimiser notre stratégie SEO/SEA.',
@@ -132,7 +138,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps plein',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'Data Analyst Junior',
             'city'        => 'Nantes',
             'description' => 'Analyser les tendances de nos utilisateurs et créer des dashboards de suivi.',
@@ -143,7 +149,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps partiel',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'Intégrateur Web Frontend',
             'city'        => 'Lille',
             'description' => 'Intégration de maquettes HTML/CSS/Tailwind responsive.',
@@ -154,7 +160,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps plein',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'Growth Hacker',
             'city'        => 'Paris',
             'description' => 'Trouver de nouveaux leviers de croissance et d’acquisition client.',
@@ -165,7 +171,7 @@ class DatabaseSeeder extends Seeder
             'time'        => 'Temps plein',
         ]);
 
-        Ad::create([
+        $ads[] = Ad::create([
             'title'       => 'DevOps Engineer',
             'city'        => 'Toulouse',
             'description' => 'Gestion de notre infrastructure cloud, Docker et pipelines CI/CD.',
@@ -186,7 +192,7 @@ class DatabaseSeeder extends Seeder
 
         // Exemple : Distribuer des candidatures sur les annonces
         foreach ($candidates as $key => $candidate) {
-            // Chaque candidat postule à 1 ou 2 annonces
+            // Chaque candidat postule 2 annonces
             $assignedAds = array_rand($ads, 2);
 
             foreach ($assignedAds as $adIndex) {
@@ -195,7 +201,6 @@ class DatabaseSeeder extends Seeder
                     'user_id' => $candidate->id,
                     'ad_id'   => $ads[$adIndex]->id,
                     'message' => $messages[array_rand($messages)],
-                    'status'  => 'pending', // pending, accepted, rejected selon tes statuts
                 ]);
             }
         }
